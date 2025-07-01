@@ -2,11 +2,19 @@
 % Predicados a desarrollar
 % --------------------------------
 
-incompatibles(???,???).
+incompatibles(Tipo, OtroTipo):-
+    tipo(_, Tipo),
+    tipo(_, OtroTipo),
+    Tipo \= OtroTipo,
+    not((tipo(Especie, Tipo), tipo(Especie, OtroTipo))).
 
-ultimaEvolucion(???).
+ultimaEvolucion(Especie):-
+    evolucion(_, Especie),
+	not(puedeEvolucionar(Especie, _)).
 
-predecible(???).
+predecible(Especie):-
+	tipo(Especie, Tipo),
+	forall(puedeEvolucionar(Especie, Evolucion),tipo(Evolucion,Tipo)).
 
 % --------------------------------
 % Código inicial - NO TOCAR
@@ -78,6 +86,7 @@ puedeEvolucionar(Especie, Evolucion):-
 % --------------------------------
 
 :- begin_tests(tests_tp1_tiposIncompatibles).
+
 
 test(siNingunaEspecieTieneAmbosTiposSonIncompatibles, nondet):-
         incompatibles(fuego,planta).
