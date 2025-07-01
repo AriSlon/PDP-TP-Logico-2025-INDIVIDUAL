@@ -5,8 +5,8 @@
 incompatibles(Tipo, OtroTipo):-
     tipo(_, Tipo),
     tipo(_, OtroTipo),
-    Tipo \= OtroTipo,
-    not((tipo(Especie, Tipo), tipo(Especie, OtroTipo))).
+    Tipo \= OtroTipo, %No es estrictamente necesario, ya que con la regla del not ya "cubre" el caso, pero al explicitarlo hace que falle antes. Si los tipos son iguales, es imposible que una especie tenga a uno y no tenga a otro.
+    not((tipo(Especie, Tipo),(tipo(Especie, OtroTipo)))).
 
 ultimaEvolucion(Especie):-
     evolucion(_, Especie),
