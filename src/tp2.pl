@@ -27,15 +27,15 @@ esMainstream(Lectura):-
   forall(persona(Persona),leyo(Persona,Lectura)).
 
 %Definir un predicado lectorCasual/1 que se cumpla para una persona cuando todo lo que leyó es accesible, ya sea por no ser intenso o por ser mainstream. ❗ Se espera que el predicado lectorCasual/1 sea inversible.
+esAccesible(Lectura):-
+  not(lecturaIntensa(Lectura)).
 
+esAccesible(Lectura):-
+  esMainstream(Lectura).
 
 lectorCasual(Persona):-
   persona(Persona),
-  forall(leyo(Persona,Lectura),not(lecturaIntensa(Lectura))).
-
-lectorCasual(Persona):-
-  persona(Persona),
-  forall(leyo(Persona,Lectura),esMainstream(Lectura)).
+  forall(leyo(Persona,Lectura),esAccesible(Lectura)).
 
 lecturaMasLarga(???, ???).
 
