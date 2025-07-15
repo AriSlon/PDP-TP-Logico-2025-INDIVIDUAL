@@ -2,42 +2,40 @@
 % Predicados a desarrollar
 % --------------------------------
 
-%Un libro es intenso si tiene al menos 500 páginas o si es de editorial paidos.
-%Un paper es intenso si la diferencia entre la cantidad de páginas y la cantidad de visitas es mayor que 100.
-%%Una saga es intensa si tiene más de tres libros.
-%Los haikus son poemas muy cortos (tres versos de 5, 7 y 5 sílabas), por lo que no se consideran intensos.
+%Predicados generadores.
+persona(Persona):-
+  leyo(Persona, _).
 
-%paginas(CantidadDePaginas):- 
-  %Leyo(_, libro(_,_,CantidadDePaginas)).
+lectura(Lectura):-
+  leyo(_, Lectura).
 
-%editorial(Editorial):- 
-  %Leyo(_, libro(_,Editorial,_)).
 
-%paginas(CantidadDePaginas):- 
-  %Leyo(_, paper(_,CantidadDePaginas,_)).
-
-%visitas(Visitas):- 
- % Leyo(_, paper(_,_,Visitas)).
-
-%libros(CantidadDeLibros):-
-%Leyo(_, saga(_,CantidadDeLibros)).
-
-lecturaIntensa(libro(Nombre, Editorial, CantidadDePaginas)):-
+lecturaIntensa(libro(_, _, CantidadDePaginas)):-
   CantidadDePaginas >= 500.
 
-lecturaIntensa(libro(Nombre, Editorial, CantidadDePaginas)):-
+lecturaIntensa(libro(_, Editorial, _)):-
   Editorial = paidos.
 
-lecturaIntensa(paper(Titulo, CantidadDePaginas, CantidadDeVisitas)):-
+lecturaIntensa(paper(_, CantidadDePaginas, CantidadDeVisitas)):-
   CantidadDePaginas - CantidadDeVisitas >= 100.
 
-lecturaIntensa(saga(Nombre, CantidadDeLibros)):-
+lecturaIntensa(saga(_, CantidadDeLibros)):-
   CantidadDeLibros > 3.
 
+esMainstream(Lectura):-
+  lectura(Lectura),
+  forall(persona(Persona),leyo(Persona,Lectura)).
 
-esMainstream(???).
+%Definir un predicado lectorCasual/1 que se cumpla para una persona cuando todo lo que leyó es accesible, ya sea por no ser intenso o por ser mainstream. ❗ Se espera que el predicado lectorCasual/1 sea inversible.
 
-lectorCasual(???).
+
+lectorCasual(Persona):-
+  persona(Persona),
+  forall(leyo(Persona,Lectura),not(lecturaIntensa(Lectura))).
+
+lectorCasual(Persona):-
+  persona(Persona),
+  forall(leyo(Persona,Lectura),esMainstream(Lectura)).
 
 lecturaMasLarga(???, ???).
 
