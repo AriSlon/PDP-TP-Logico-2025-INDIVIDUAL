@@ -2,7 +2,38 @@
 % Predicados a desarrollar
 % --------------------------------
 
-lecturaIntensa(???).
+%Un libro es intenso si tiene al menos 500 páginas o si es de editorial paidos.
+%Un paper es intenso si la diferencia entre la cantidad de páginas y la cantidad de visitas es mayor que 100.
+%%Una saga es intensa si tiene más de tres libros.
+%Los haikus son poemas muy cortos (tres versos de 5, 7 y 5 sílabas), por lo que no se consideran intensos.
+
+%paginas(CantidadDePaginas):- 
+  %Leyo(_, libro(_,_,CantidadDePaginas)).
+
+%editorial(Editorial):- 
+  %Leyo(_, libro(_,Editorial,_)).
+
+%paginas(CantidadDePaginas):- 
+  %Leyo(_, paper(_,CantidadDePaginas,_)).
+
+%visitas(Visitas):- 
+ % Leyo(_, paper(_,_,Visitas)).
+
+%libros(CantidadDeLibros):-
+%Leyo(_, saga(_,CantidadDeLibros)).
+
+lecturaIntensa(libro(Nombre, Editorial, CantidadDePaginas)):-
+  CantidadDePaginas >= 500.
+
+lecturaIntensa(libro(Nombre, Editorial, CantidadDePaginas)):-
+  Editorial = paidos.
+
+lecturaIntensa(paper(Titulo, CantidadDePaginas, CantidadDeVisitas)):-
+  CantidadDePaginas - CantidadDeVisitas >= 100.
+
+lecturaIntensa(saga(Nombre, CantidadDeLibros)):-
+  CantidadDeLibros > 3.
+
 
 esMainstream(???).
 
