@@ -1,7 +1,3 @@
-% --------------------------------
-% Predicados a desarrollar
-% --------------------------------
-
 % Predicados generadores.
 persona(Persona):-
   leyo(Persona, _).
@@ -46,6 +42,8 @@ leyoSinLaLecturaConsultada(Persona, UnaLectura, LecturaConsultada):-
   leyo(Persona, UnaLectura),
   UnaLectura \= LecturaConsultada.
 
+%-------------- Analogia con el predicado "mata del Truco" --------------
+
 % Caso directo.
 masLarga(_,LecturaLarga, LecturaCorta):-
   masLargaPorLoMinimo(LecturaLarga, LecturaCorta).
@@ -78,7 +76,7 @@ masLargaPorLoMinimo(libro(_, _, CantidadDePaginas), libro(_, _, OtraCantidadDePa
 
 % Paper Vs. Libro.
 masLargaPorLoMinimo(paper(_, CantidadDePaginas, _), libro(_, _, OtraCantidadDePaginas)):-
-  CantidadDePaginas > OtraCantidadDePaginas.
+  not(masLargaPorLoMinimo(libro(_, _, OtraCantidadDePaginas), paper(_, CantidadDePaginas, _))).
 
 % Paper Vs. Paper.
 masLargaPorLoMinimo(paper(_, CantidadDePaginas, _), paper(_, OtraCantidadDePaginas, _)):-
@@ -91,8 +89,6 @@ masLargaPorLoMinimo(paper(_, _, _), haiku(_)).
 masLargaPorLoMinimo(libro(_, _, _), haiku( _)).
 
 % No hay un Haiku Vs. Haiku, debido a que no se explicita que apsaria en ese caso.
-
-% --------------------------------------------------------------------------
 
 % --------------------------------
 % Código inicial - NO TOCAR
