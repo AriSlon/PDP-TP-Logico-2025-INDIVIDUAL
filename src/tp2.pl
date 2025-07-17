@@ -37,7 +37,56 @@ lectorCasual(Persona):-
   persona(Persona),
   forall(leyo(Persona,Lectura),esAccesible(Lectura)).
 
-lecturaMasLarga(???, ???).
+lecturaMasLarga(Persona, LecturaConsultada):-
+  leyo(Persona, LecturaConsultada),
+  forall(leyoSinLaLecturaConsultada(Persona, UnaLectura, LecturaConsultada),masLarga(Persona,LecturaConsultada, UnaLectura)).
+
+leyoSinLaLecturaConsultada(Persona, UnaLectura, LecturaConsultada):-
+  leyo(Persona, UnaLectura),
+  UnaLectura \= LecturaConsultada.
+
+masLarga(_,LecturaLarga, LecturaCorta):-
+  masLargaMinimo(LecturaLarga, LecturaCorta).
+
+masLarga(Persona,LecturaLarga, LecturaCorta):-
+  leyoSinLaLecturaConsultada(Persona, OtraLectura,LecturaLarga),
+  masLargaMinimo(LecturaLarga, OtraLectura),
+  masLarga(Persona, OtraLectura, LecturaCorta).
+
+% Saga Vs. Saga
+masLargaMinimo(saga(_, CantidadDeLibros), saga(_, OtraCantidadDeLibros)):-
+  CantidadDeLibros > OtraCantidadDeLibros.
+
+% Saga Vs. Libro
+masLargaMinimo(saga(_, _), libro(_, _,_)).
+
+% Saga Vs. Paper
+masLargaMinimo(saga(_, _), paper(_, _,_)).
+
+% Libro Vs. Paper
+masLargaMinimo(libro(_, _, CantidadDePaginas), paper(_, OtraCantidadDePaginas, _)):-
+  CantidadDePaginas > OtraCantidadDePaginas.
+
+% Libro Vs. Libro
+masLargaMinimo(libro(_, _, CantidadDePaginas), libro(_, _, OtraCantidadDePaginas)):-
+  CantidadDePaginas > OtraCantidadDePaginas.
+
+% Paper Vs. Libro
+masLargaMinimo(paper(_, CantidadDePaginas, _), libro(_, _, OtraCantidadDePaginas)):-
+  CantidadDePaginas > OtraCantidadDePaginas.
+
+% Paper Vs. Paper
+masLargaMinimo(paper(_, CantidadDePaginas, _), paper(_, OtraCantidadDePaginas, _)):-
+  CantidadDePaginas > OtraCantidadDePaginas.
+
+% Paper Vs. Haiku
+masLargaMinimo(paper(_, _, _), haiku(_)).
+
+% Libro Vs. Haiku
+masLargaMinimo(libro(_, _, _), haiku( _)).
+
+% Haiku Vs. Haiku
+masLargaMinimo(haiku(_), haiku( _)).
 
 % --------------------------------
 % Código inicial - NO TOCAR
